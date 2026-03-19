@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MNDSET — BJJ Apparel</title>
+<meta name="description" content="MNDSET. BJJ apparel built for grapplers who show up. Limited drops. No restocks. Rashguards and shorts engineered for the mat.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- Loading Bar -->
+<div class="loading-bar" id="loadingBar"></div>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <button class="nav-hamburger" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a href="#home" class="nav-logo" aria-label="MNDSET home">
+      <!-- MNDSET Wordmark SVG -->
+      <svg viewBox="0 0 240 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MNDSET">
+        <text x="0" y="22" font-family="'General Sans', sans-serif" font-weight="700" font-size="26" fill="#F0F0F0" letter-spacing="6">MNDSET</text>
+      </svg>
+    </a>
+
+    <button class="nav-cart" id="cartToggle" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
+        <path d="M16 10a4 4 0 01-8 0" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#shop" class="mobile-nav-link">Shop</a>
+  <a href="#the-drop" class="mobile-nav-link">The Drop</a>
+  <a href="#about" class="mobile-nav-link">About</a>
+  <a href="#sizing" class="mobile-nav-link">Sizing</a>
+</div>
+
+<!-- ==================== CART DRAWER ==================== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart">
+  <div class="cart-drawer-header">
+    <span class="cart-drawer-title">Your Cart</span>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <p>Your cart is empty.</p>
+      <a href="#shop" class="btn btn-primary btn-sm" onclick="closeCart()">Shop Now</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span class="cart-total-label">Subtotal</span>
+      <span class="cart-total-value" id="cartTotal">$0</span>
+    </div>
+    <button class="btn btn-primary btn-full">Checkout</button>
+    <p style="text-align:center; font-size:12px; color:var(--color-text-muted); margin-top:12px;">Shipping calculated at checkout</p>
+  </div>
+</div>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="./assets/hero-main.png" alt="Grapplers training in MNDSET gear" loading="eager">
+    </div>
+    <!-- Large watermark wordmark -->
+    <div class="hero-wordmark">
+      <svg viewBox="0 0 600 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="58" font-family="'General Sans', sans-serif" font-weight="700" font-size="72" fill="#F0F0F0" letter-spacing="16">MNDSET</text>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-label">New Drop // Type 01</div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="word">TYPE</span>
+        <span class="word">01</span>
+        <span class="word">—</span>
+        <span class="word">BLACK</span>
+      </h1>
+      <p class="hero-subtitle">The First Drop. Available Now.</p>
+      <a href="#shop" class="btn btn-primary">Shop the Drop</a>
+    </div>
+  </section>
+
+  <!-- DROP BANNER -->
+  <section class="drop-banner">
+    <div class="drop-banner-inner">
+      <span class="drop-banner-text"><span class="accent">NEW DROP</span> // TYPE 01 — BLACK COLLECTION // RASHGUARDS + SHORTS — NOW LIVE // <a href="#shop" style="color:var(--color-accent)">SHOP THE DROP →</a></span>
+      <span class="drop-banner-text"><span class="accent">NEW DROP</span> // TYPE 01 — BLACK COLLECTION // RASHGUARDS + SHORTS — NOW LIVE // <a href="#shop" style="color:var(--color-accent)">SHOP THE DROP →</a></span>
+      <span class="drop-banner-text"><span class="accent">NEW DROP</span> // TYPE 01 — BLACK COLLECTION // RASHGUARDS + SHORTS — NOW LIVE // <a href="#shop" style="color:var(--color-accent)">SHOP THE DROP →</a></span>
+      <span class="drop-banner-text"><span class="accent">NEW DROP</span> // TYPE 01 — BLACK COLLECTION // RASHGUARDS + SHORTS — NOW LIVE // <a href="#shop" style="color:var(--color-accent)">SHOP THE DROP →</a></span>
+    </div>
+  </section>
+
+  <!-- FEATURED COLLECTION -->
+  <section class="section" id="featured-collection">
+    <div class="container">
+      <div class="section-header">
+        <p class="text-label">Type 01 Collection</p>
+        <h2 class="text-section">The Drop</h2>
+      </div>
+      <div class="product-grid stagger-grid" id="homeProductGrid">
+        <!-- Products injected by JS -->
+      </div>
+      <div style="text-align:center; margin-top:var(--space-xl);">
+        <a href="#shop" class="btn btn-ghost">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND WORLD -->
+  <section class="brand-world fade-in observe" id="brand-world">
+    <div class="brand-world-image">
+      <img src="./assets/brand-world.png" alt="Close-up of hands gripping a gi" loading="lazy">
+    </div>
+    <div class="brand-world-content">
+      <p class="text-label mb-lg" style="color:var(--color-accent);">The Philosophy</p>
+      <blockquote class="brand-world-quote">
+        MNDSET isn't a brand. It's the thing you bring to the mat when nothing else works.
+      </blockquote>
+      <p class="brand-world-text">
+        Built for grapplers who show up. Who drill the move one more time. Who understand that what you wear is an extension of how you train.
+      </p>
+      <a href="#about" class="btn btn-ghost">Our Story</a>
+    </div>
+  </section>
+
+  <!-- ARCHIVE TEASER -->
+  <section class="archive-section section">
+    <div class="container">
+      <div class="section-header">
+        <p class="text-label">Archive</p>
+        <h2 class="text-section">These Drops Are Gone.</h2>
+      </div>
+      <div class="archive-scroll" id="archiveScroll">
+        <!-- Archive cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="section" id="community-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="text-label">Community</p>
+        <h2 class="text-section">On the Mat</h2>
+      </div>
+      <div class="community-feature fade-in observe">
+        <div class="community-image">
+          <img src="./assets/athlete-feature.png" alt="MNDSET athlete portrait" loading="lazy">
+        </div>
+        <div class="community-content">
+          <div class="community-quote">
+            I don't think about what I'm wearing when I'm rolling. That's the point. It just works and stays out of the way.
+          </div>
+          <div class="community-meta">
+            Marcus Reyes <span>//</span> Purple Belt <span>//</span> Alliance Houston
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter-section">
+    <h2 class="newsletter-title fade-in observe">First to Know.<br>First to Train.</h2>
+    <p class="newsletter-subtitle">Drop alerts. No spam. No discounts. Just the work.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+      <input type="email" placeholder="Email address" required aria-label="Email address">
+      <button type="submit" class="btn btn-primary">Join</button>
+    </form>
+  </section>
+</div>
+
+<!-- ==================== PAGE: SHOP ==================== -->
+<div class="page" id="page-shop">
+  <div class="shop-header">
+    <div class="container">
+      <p class="text-label mb-md">Shop</p>
+      <h1 class="text-section">All Gear</h1>
+      <p class="text-body mt-md" style="max-width:480px; margin-inline:auto;">Everything in the MNDSET lineup. Built for the mat.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="rashguard">Rashguards</button>
+      <button class="filter-tab" data-filter="shorts">Shorts</button>
+    </div>
+    <div class="product-grid stagger-grid" id="shopProductGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+  <div style="height:var(--space-4xl);"></div>
+</div>
+
+<!-- ==================== PAGE: PRODUCT DETAIL ==================== -->
+<div class="page" id="page-product">
+  <section class="pdp">
+    <div class="container">
+      <div class="pdp-layout">
+        <div class="pdp-image" id="pdpImage">
+          <img src="" alt="" id="pdpImg">
+        </div>
+        <div class="pdp-info">
+          <h1 class="pdp-name" id="pdpName"></h1>
+          <p class="pdp-code" id="pdpCode"></p>
+          <p class="pdp-price" id="pdpPrice"></p>
+          <p class="pdp-installments" id="pdpInstallments"></p>
+
+          <div class="mt-xl">
+            <p class="pdp-label">Size</p>
+            <div class="size-selector" id="sizeSelector">
+              <button class="size-btn" data-size="S">S</button>
+              <button class="size-btn active" data-size="M">M</button>
+              <button class="size-btn" data-size="L">L</button>
+              <button class="size-btn" data-size="XL">XL</button>
+              <button class="size-btn" data-size="XXL">XXL</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="pdp-label">Quantity</p>
+            <div class="qty-selector">
+              <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+              <span class="qty-value" id="qtyValue">1</span>
+              <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="addToCartBtn" onclick="handleAddToCart()">Add to Cart</button>
+
+          <div class="pdp-description" id="pdpDescription">
+            <!-- Injected by JS -->
+          </div>
+
+          <div id="pdpSpecs">
+            <!-- Accordion injected by JS -->
+          </div>
+
+          <div style="margin-top:var(--space-lg); display:flex; flex-direction:column; gap:8px;">
+            <p class="text-small">Ships within 3-5 business days.</p>
+            <p class="text-small">30-day returns on unworn items.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete the Kit -->
+      <div class="complete-kit" id="completeKit">
+        <div class="section-header">
+          <p class="text-label">Match It</p>
+          <h2 class="text-section" style="font-size:clamp(20px,3vw,28px);">Complete the Kit</h2>
+          <p class="text-body mt-sm">Pair it with the matching piece for a coordinated training setup.</p>
+        </div>
+        <div class="product-grid" id="kitGrid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+  <div style="height:var(--space-4xl);"></div>
+</div>
+
+<!-- ==================== PAGE: ABOUT ==================== -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="about-hero-bg">
+      <img src="./assets/about-gym.png" alt="Empty BJJ gym in black and white" loading="lazy">
+    </div>
+    <div class="about-hero-content">
+      <h1 class="text-hero fade-in observe">This Isn't About Clothes.</h1>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Origin -->
+    <section class="about-section">
+      <div class="about-text fade-in observe">
+        <p class="text-body" style="color:var(--color-text-primary); font-size:18px; line-height:1.7;">
+          MNDSET started on the mat. Not in a boardroom. Not in a pitch deck. On the mat — where the only thing that matters is whether you show up and whether you're ready.
+        </p>
+        <p class="text-body mt-lg">
+          We built this brand because we couldn't find gear that matched how seriously we take the work. Everything was either overly flashy, cheaply made, or trying too hard to be something it wasn't. We wanted something that looked the way training feels: focused, clean, intentional.
+        </p>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="about-section">
+      <div class="about-text fade-in observe">
+        <h3>The Philosophy</h3>
+        <p>
+          MNDSET is a word with the noise removed. No vowels where they aren't needed. No decoration where it doesn't serve a purpose. That's how we design, too.
+        </p>
+        <p>
+          Every piece we make starts with one question: would we trust this for a hard training session? If the fabric can't handle 90 minutes of rolling without losing its shape, it doesn't ship. If the design has an element that doesn't need to be there, it gets cut.
+        </p>
+        <p>
+          We don't chase trends. We don't drop product for the sake of dropping product. When you see something new from MNDSET, it's because we believe it earns a place on the mat.
+        </p>
+      </div>
+    </section>
+
+    <!-- Why MNDSET -->
+    <section class="about-section">
+      <div class="about-text fade-in observe">
+        <h3>Why "MNDSET"</h3>
+        <p>
+          Because Jiu-Jitsu is a mental sport disguised as a physical one. The people who get better aren't always the most athletic — they're the ones who come back. Who stay calm under pressure. Who treat every roll like a problem to solve.
+        </p>
+        <p>
+          Mindset — stripped down, no wasted letters. That's what this brand is about.
+        </p>
+      </div>
+    </section>
+
+    <!-- What We Make -->
+    <section class="about-section">
+      <div class="about-text fade-in observe">
+        <h3>What We Make</h3>
+        <p>
+          Gi and No-Gi apparel. Rashguards, shorts, and training gear designed by grapplers, tested by grapplers, worn by grapplers. We produce in limited runs because we'd rather sell out than sell something we aren't proud of.
+        </p>
+        <p>
+          Every drop is numbered. Every piece is part of a system. When it's gone, it's gone.
+        </p>
+        <div class="mt-xl">
+          <a href="#shop" class="btn btn-primary">Shop Current Drops</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== PAGE: THE DROP ==================== -->
+<div class="page" id="page-the-drop">
+  <section class="drop-page-header">
+    <div class="container">
+      <p class="text-label mb-md">Releases</p>
+      <h1 class="text-hero" style="font-size:clamp(40px,8vw,72px);">The Drop</h1>
+      <p class="text-body mt-lg" style="max-width:560px;">Limited runs. When they're gone, they're gone. No restocks.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Current Drop -->
+    <div class="drop-card fade-in observe">
+      <span class="drop-status live">Now Live</span>
+      <h2 class="drop-name">Type 01 — Black Collection</h2>
+      <p class="drop-desc">
+        The debut. Short sleeve rashguard + grappling shorts in blacked-out monochrome. Minimal detail. Maximum intent.
+      </p>
+      <a href="#shop" class="btn btn-primary">Shop Type 01 — Black</a>
+    </div>
+
+    <!-- Upcoming Drop -->
+    <div class="drop-card drop-upcoming-blur fade-in observe">
+      <span class="drop-status upcoming">Coming Soon</span>
+      <h2 class="drop-name" style="color:var(--color-text-muted);">Type 02 — ████████</h2>
+      <p class="drop-desc" style="color:var(--color-text-muted);">
+        Details dropping soon.
+      </p>
+      <form class="drop-notify-form" onsubmit="handleNotifySubmit(event)">
+        <input type="email" placeholder="Email for early access" required aria-label="Email for notification">
+        <button type="submit" class="btn btn-primary btn-sm">Notify Me</button>
+      </form>
+      <p class="text-small mt-md">Be first. No spam. Just the drop.</p>
+    </div>
+
+    <!-- Past Drops -->
+    <div class="mt-2xl mb-2xl">
+      <h3 class="text-sub mb-xl">Past Drops</h3>
+      <div class="drop-card" style="background:transparent; border-color:var(--color-border); padding:var(--space-lg) var(--space-xl);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md);">
+          <div>
+            <p class="font-display" style="font-weight:600; font-size:16px; text-transform:uppercase; color:var(--color-text-secondary);">Type 01 — Green</p>
+            <p class="font-mono" style="margin-top:4px;">Dropped Feb 2026</p>
+          </div>
+          <span class="drop-status past">Sold Out</span>
+        </div>
+      </div>
+      <div class="drop-card" style="background:transparent; border-color:var(--color-border); padding:var(--space-lg) var(--space-xl); margin-top:-1px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md);">
+          <div>
+            <p class="font-display" style="font-weight:600; font-size:16px; text-transform:uppercase; color:var(--color-text-secondary);">Type 01 — Blue Gold</p>
+            <p class="font-mono" style="margin-top:4px;">Dropped Jan 2026</p>
+          </div>
+          <span class="drop-status past">Sold Out</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: SIZING ==================== -->
+<div class="page" id="page-sizing">
+  <section class="sizing-header">
+    <div class="container">
+      <p class="text-label mb-md">Fit Guide</p>
+      <h1 class="text-hero" style="font-size:clamp(40px,8vw,72px);">Find Your Fit</h1>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="sizing-intro fade-in observe">
+      <p class="text-body">
+        Our gear is designed for an athletic, training-ready fit. Not loose. Not skin-tight. Built to move with you through every position.
+      </p>
+      <p class="text-body mt-md">Grab a tape measure. Here's how to dial in your size.</p>
+    </div>
+
+    <!-- How to Measure -->
+    <div class="measure-grid fade-in observe">
+      <div class="measure-item">
+        <h4>Chest</h4>
+        <p>Measure around the widest part of your chest, tape flat under your arms.</p>
+      </div>
+      <div class="measure-item">
+        <h4>Waist</h4>
+        <p>Measure around your natural waistline, just above the hip bones.</p>
+      </div>
+      <div class="measure-item">
+        <h4>Hips</h4>
+        <p>Measure around the widest part of your hips.</p>
+      </div>
+      <div class="measure-item">
+        <h4>Height</h4>
+        <p>Your total height (used for rashguard length).</p>
+      </div>
+    </div>
+
+    <!-- Rashguard Size Chart -->
+    <div class="size-chart fade-in observe">
+      <h3>Rashguards</h3>
+      <div class="size-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Chest (in)</th>
+              <th>Waist (in)</th>
+              <th>Height</th>
+              <th>Weight Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>S</td><td>34-36</td><td>28-30</td><td>5'5"-5'8"</td><td>130-155 lbs</td></tr>
+            <tr><td>M</td><td>37-39</td><td>31-33</td><td>5'8"-5'11"</td><td>155-175 lbs</td></tr>
+            <tr><td>L</td><td>40-42</td><td>34-36</td><td>5'10"-6'1"</td><td>175-200 lbs</td></tr>
+            <tr><td>XL</td><td>43-45</td><td>37-39</td><td>6'0"-6'3"</td><td>200-225 lbs</td></tr>
+            <tr><td>XXL</td><td>46-48</td><td>40-42</td><td>6'2"-6'5"</td><td>225-250 lbs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Shorts Size Chart -->
+    <div class="size-chart fade-in observe">
+      <h3>Shorts</h3>
+      <div class="size-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Waist (in)</th>
+              <th>Hip (in)</th>
+              <th>Inseam</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>S</td><td>28-30</td><td>34-36</td><td>7"</td></tr>
+            <tr><td>M</td><td>31-33</td><td>37-39</td><td>7.5"</td></tr>
+            <tr><td>L</td><td>34-36</td><td>40-42</td><td>8"</td></tr>
+            <tr><td>XL</td><td>37-39</td><td>43-45</td><td>8"</td></tr>
+            <tr><td>XXL</td><td>40-42</td><td>46-48</td><td>8.5"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Fit Notes -->
+    <div class="fit-notes fade-in observe">
+      <h4>Rashguards</h4>
+      <p>Athletic compression fit. If you prefer a looser training fit, size up one. If you want competition-grade compression, go true to size.</p>
+      <h4 class="mt-lg">Shorts</h4>
+      <p>Relaxed through the thigh with a mid-rise elastic waistband. Designed to sit at the hip, not the natural waist. If you're between sizes, your preferred fit depends on how tight you like your waistband during training.</p>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="fade-in observe" style="text-align:center; padding:var(--space-3xl) 0;">
+      <h3 class="text-sub mb-md" style="color:var(--color-text-primary);">Not Sure? Hit Us Up.</h3>
+      <p class="text-body mb-xl" style="max-width:480px; margin-inline:auto;">DM us on Instagram @mndset with your height, weight, and build, and we'll recommend your size personally.</p>
+      <a href="https://instagram.com/mndset" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Contact Us</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer" id="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <!-- MNDSET Logo + Snowflake -->
+        <svg viewBox="0 0 240 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MNDSET">
+          <text x="0" y="22" font-family="'General Sans', sans-serif" font-weight="700" font-size="26" fill="#F0F0F0" letter-spacing="6">MNDSET</text>
+        </svg>
+        <!-- Snowflake/Asterisk Icon -->
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:12px; margin-bottom:16px;" aria-hidden="true">
+          <line x1="14" y1="2" x2="14" y2="26" stroke="#666" stroke-width="1.5"/>
+          <line x1="3.5" y1="8" x2="24.5" y2="20" stroke="#666" stroke-width="1.5"/>
+          <line x1="3.5" y1="20" x2="24.5" y2="8" stroke="#666" stroke-width="1.5"/>
+          <circle cx="14" cy="2" r="1.5" fill="#666"/>
+          <circle cx="14" cy="26" r="1.5" fill="#666"/>
+          <circle cx="3.5" cy="8" r="1.5" fill="#666"/>
+          <circle cx="24.5" cy="20" r="1.5" fill="#666"/>
+          <circle cx="3.5" cy="20" r="1.5" fill="#666"/>
+          <circle cx="24.5" cy="8" r="1.5" fill="#666"/>
+        </svg>
+        <p class="footer-tagline">BJJ apparel built for grapplers who show up. Limited drops. No restocks.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Shop</p>
+        <div class="footer-links">
+          <a href="#shop">All Products</a>
+          <a href="#shop">Rashguards</a>
+          <a href="#shop">Shorts</a>
+          <a href="#the-drop">New Drops</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Info</p>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#sizing">Sizing &amp; Fit</a>
+          <a href="#the-drop">The Drop</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Connect</p>
+        <div class="footer-links">
+          <a href="https://instagram.com/mndset" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:hello@mndset.co">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MNDSET. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
